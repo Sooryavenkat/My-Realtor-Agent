@@ -221,5 +221,3 @@ Notes:
 
 - Phase 1's scrapers have no date filter, so old reels are scraped and billed; `posted_ago` is there to judge freshness.
 - Video links expire, so the video step must run soon after scraping.
-- Gemini can mishear Tamil or misread on-screen text. The pipeline keeps `NA` over guesses, but spot-check the rows you plan to act on.
-- The sample is small (13 reels from one run), so the trending score and the "5 of 13 need a DM" figure only show how the pipeline behaves, not market statistics.
