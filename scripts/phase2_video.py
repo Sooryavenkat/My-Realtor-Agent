@@ -85,8 +85,9 @@ def upload(path, k):
     raise RuntimeError("file did not become ACTIVE")
 
 
-def main():
-    work, ids = sys.argv[1], sys.argv[2:]
+def main(work=None, ids=None):
+    if work is None:
+        work, ids = sys.argv[1], sys.argv[2:]
     model = model_name()
     k = key()
     tmp = os.path.join(work, "tmp")
@@ -138,4 +139,5 @@ def main():
         time.sleep(8)
 
 
-main()
+if __name__ == "__main__":
+    main()

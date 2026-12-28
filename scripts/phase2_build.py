@@ -96,8 +96,14 @@ def term(r):
 
 def main():
     rows = load()
+    sk = os.path.join(ROOT, "data", "skipped.json")  # reels judged not a listing / outside Karaikudi (written by run_monthly.py)
+    for sc in (json.load(open(sk, encoding="utf-8")) if os.path.exists(sk) else []):
+        rows.pop(sc, None)
     missing = set(rows) - set(EXTRACTED)
-    assert not missing, f"no extraction for {missing}"
+    if missing:  # e.g. Gemini was down; they are retried on the next run
+        print(f"WARNING: {len(missing)} reels have no extraction yet and are left out: {sorted(missing)}")
+        for sc in missing:
+            rows.pop(sc)
     recs = []
     for sc, r in rows.items():
         loc, lt, sub, size, price, unit, phone, dist, other, via = EXTRACTED[sc]
@@ -142,4 +148,5 @@ def main():
     print(path, len(recs), "rows")
 
 
-main()
+if __name__ == "__main__":
+    main()
